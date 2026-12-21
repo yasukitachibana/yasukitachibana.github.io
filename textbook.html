@@ -50,6 +50,11 @@
         html.embed #textbook .btn { color: var(--link); border-color: var(--link); }
         html.embed #textbook .btn:hover, html.embed #textbook .btn:focus { color: white; background-color: var(--link); }
         html.embed .toc-head { border-bottom-color: rgba(0, 0, 0, 0.2); }
+        @media (min-width: 600px) {
+            html.embed .toc-columns { column-count: 2; column-gap: 40px; }
+            html.embed .toc-chapter { break-inside: avoid; }
+            html.embed .toc-num { flex-basis: 36px; }
+        }
     </style>
 
     <script>
