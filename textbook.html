@@ -36,7 +36,42 @@
             .toc-columns { column-count: 2; column-gap: 60px; }
             .toc-chapter { break-inside: avoid; }
         }
+
+        /* Embedded mode (textbook.html?embed=1), used from Moodle */
+        html.embed { --text: #212529; --link: #0f6cbf; --bg: transparent; --size: 16px; }
+        html.embed, html.embed body { background: var(--bg); height: auto; }
+        html.embed body { color: var(--text); }
+        html.embed #textbook p, html.embed #textbook .toc-item { font-size: var(--size); }
+        html.embed #textbook .toc-head { font-size: calc(var(--size) * 1.15); }
+        html.embed nav, html.embed footer, html.embed .embed-hide { display: none; }
+        html.embed #textbook { width: 100%; padding: 1px 15px; }
+        html.embed #textbook h2 { margin-top: 10px; }
+        html.embed #textbook a { color: var(--link); }
+        html.embed #textbook .btn { color: var(--link); border-color: var(--link); }
+        html.embed #textbook .btn:hover, html.embed #textbook .btn:focus { color: white; background-color: var(--link); }
+        html.embed .toc-head { border-bottom-color: rgba(0, 0, 0, 0.2); }
     </style>
+
+    <script>
+        // Options: text, link, bg (color name or hex without #), size (px)
+        // e.g. textbook.html?embed=1&text=333333&link=c00000&size=18
+        (function (root) {
+            if (!/[?&]embed=1(&|$)/.test(location.search)) return;
+            root.className += ' embed';
+            ['text', 'link', 'bg', 'size'].forEach(function (key) {
+                var m = location.search.match(new RegExp('[?&]' + key + '=([0-9a-zA-Z]+)(&|$)'));
+                if (!m) return;
+                var value = m[1];
+                if (key === 'size') {
+                    if (!/^\d{1,2}$/.test(value)) return;
+                    value += 'px';
+                } else if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) {
+                    value = '#' + value;
+                }
+                root.style.setProperty('--' + key, value);
+            });
+        })(document.documentElement);
+    </script>
 
 </head>
 
@@ -170,7 +205,7 @@
             </div>
         </div>
 
-        <div class="text-center">
+        <div class="text-center embed-hide">
             <br>
             <p>
                 <a href="index.html#notes" class="btn btn-default btn-lg">
@@ -191,6 +226,21 @@
 
     <!-- Bootstrap Core JavaScript -->
     <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Embedded mode: open links in new tabs and report the content height to the parent page -->
+    <script>
+        (function () {
+            if (!/(^| )embed( |$)/.test(document.documentElement.className)) return;
+            var section = document.getElementById('textbook');
+            $(section).find('a').attr({ target: '_blank', rel: 'noopener' });
+            function report() {
+                parent.postMessage({ textbookHeight: Math.ceil(section.getBoundingClientRect().height) }, '*');
+            }
+            $(window).on('load resize', report);
+            if (window.ResizeObserver) new ResizeObserver(report).observe(section);
+            report();
+        })();
+    </script>
 
 </body>
 
