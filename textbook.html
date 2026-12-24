@@ -45,11 +45,13 @@
         html.embed #textbook .toc-head { font-size: calc(var(--size) * 1.15); }
         html.embed nav, html.embed footer, html.embed .embed-hide { display: none; }
         html.embed #textbook { width: 100%; padding: 10px 15px 1px; }
+        html.embed #textbook a { color: var(--link); }
         html.embed #textbook .text-center { text-align: left; }
         html.embed #textbook .col-lg-offset-1 { margin-left: 0; }
-        html.embed #textbook a { color: var(--link); }
-        html.embed #textbook .btn { color: var(--link); border-color: var(--link); }
-        html.embed #textbook .btn:hover, html.embed #textbook .btn:focus { color: white; background-color: var(--link); }
+        html.embed #textbook .btn { padding: 0; border: 0; background: none; color: var(--link); font-size: calc(var(--size) * 1.25); font-weight: 700; white-space: normal; }
+        html.embed #textbook .btn:hover, html.embed #textbook .btn:focus { text-decoration: underline; }
+        html.embed #textbook .btn .fa { margin-right: 6px; }
+        html.embed #textbook .btn-sub { display: inline; margin-left: 8px; font-weight: 400; }
         @media (min-width: 600px) {
             html.embed .toc-columns { column-count: 2; column-gap: 40px; }
             html.embed .toc-chapter { break-inside: avoid; }
