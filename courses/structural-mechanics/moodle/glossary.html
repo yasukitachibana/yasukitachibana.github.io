@@ -1,0 +1,9 @@
+<iframe id="course-glossary-embed" src="https://yasukitachibana.github.io/courses/structural-mechanics/glossary.html" title="用語集" style="display:block; width:100%; height:900px; border:0;"></iframe>
+<script>
+window.addEventListener('message', function (e) {
+  var f = document.getElementById('course-glossary-embed');
+  if (f && e.source === f.contentWindow && e.origin === 'https://yasukitachibana.github.io' && e.data && e.data.courseHeight > 0) {
+    f.style.height = Math.ceil(e.data.courseHeight) + 'px';
+  }
+});
+</script>
