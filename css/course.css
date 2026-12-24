@@ -11,3 +11,22 @@ body { color: #212529; font-size: 16px; }
 #course li { padding: 4px 0; }
 #course li b { margin-right: 0.5em; }
 #course a { color: #0f6cbf; }
+
+/* Workflow: three steps joined by arrows (stacked on narrow screens) */
+#course .lead-in { text-align: center; }
+.flow { display: flex; justify-content: center; }
+.step { flex: 1 1 0; max-width: 260px; text-align: center; }
+.step .fa { font-size: 36px; }
+#course .step h3 { margin: 8px 0 0; font-size: 16px; font-weight: 400; letter-spacing: 0; }
+#course .step .what { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+#course .step ul { display: inline-block; margin: 0 0 8px; padding-left: 1.2em; list-style: disc; text-align: left; }
+#course .step li { padding: 2px 0; }
+#course .step .due { margin: 0 0 10px; font-weight: 700; }
+.arrow { flex: 0 0 40px; font-size: 32px; line-height: 1; text-align: center; padding-top: 50px; }
+.arrow::before { content: "→"; }
+@media (max-width: 640px) {
+    .flow { flex-direction: column; align-items: center; }
+    .step { flex: none; max-width: none; }
+    .arrow { flex: none; padding: 0 0 14px; }
+    .arrow::before { content: "↓"; }
+}
