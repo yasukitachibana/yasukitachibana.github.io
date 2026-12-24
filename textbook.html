@@ -28,7 +28,7 @@
         .toc-chapter { margin-bottom: 30px; }
         .toc-chapter a { display: flex; align-items: baseline; padding: 4px 0; }
         .toc-main .toc-chapter { margin-bottom: 14px; }
-        .toc-head { font-size: 20px; font-weight: 700; border-bottom: 1px solid rgba(255, 255, 255, 0.3); margin-bottom: 6px; }
+        .toc-head { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
         .toc-item { font-size: 16px; color: white; }
         .toc-num { flex: 0 0 48px; }
         .toc-title { flex: 1; }
@@ -45,10 +45,11 @@
         html.embed #textbook .toc-head { font-size: calc(var(--size) * 1.15); }
         html.embed nav, html.embed footer, html.embed .embed-hide { display: none; }
         html.embed #textbook { width: 100%; padding: 10px 15px 1px; }
+        html.embed #textbook .text-center { text-align: left; }
+        html.embed #textbook .col-lg-offset-1 { margin-left: 0; }
         html.embed #textbook a { color: var(--link); }
         html.embed #textbook .btn { color: var(--link); border-color: var(--link); }
         html.embed #textbook .btn:hover, html.embed #textbook .btn:focus { color: white; background-color: var(--link); }
-        html.embed .toc-head { border-bottom-color: rgba(0, 0, 0, 0.2); }
         @media (min-width: 600px) {
             html.embed .toc-columns { column-count: 2; column-gap: 40px; }
             html.embed .toc-chapter { break-inside: avoid; }
