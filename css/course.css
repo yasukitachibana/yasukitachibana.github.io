@@ -9,5 +9,5 @@ body { color: #212529; font-size: 16px; }
 #course p { margin: 0 0 25px; font-size: 16px; }
 #course ul { margin: 0 0 25px; padding: 0; list-style: none; }
 #course li { padding: 4px 0; }
-#course b { margin-right: 0.5em; }
+#course li b { margin-right: 0.5em; }
 #course a { color: #0f6cbf; }
