@@ -1,20 +1,13 @@
 /* Shared by course_info.html and course_workflow.html (embedded in Moodle).
-   Loaded after Bootstrap and grayscale.min.css; matches textbook.html?embed=1 */
+   Loaded after Bootstrap and grayscale.min.css; matches textbook.html?embed=1.
+   Plain text only: no tables, borders or lines */
 html, body { height: auto; background: transparent; }
 body { color: #212529; font-size: 16px; }
 #course { padding: 10px 15px; overflow: hidden; }
-#course h2 { margin: 40px 0 30px; font-size: 24px; text-align: center; }
+#course h2 { margin: 40px 0 20px; font-size: 24px; text-align: center; }
 #course h2:first-child { margin-top: 10px; }
 #course p { margin: 0 0 25px; font-size: 16px; }
+#course ul { margin: 0 0 25px; padding: 0; list-style: none; }
+#course li { padding: 4px 0; }
+#course b { margin-right: 0.5em; }
 #course a { color: #0f6cbf; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; }
-th, td { padding: 6px 10px 6px 0; text-align: left; vertical-align: baseline; }
-thead th { white-space: nowrap; }
-.info th { width: 9em; font-size: 18.4px; }
-.schedule { min-width: 520px; table-layout: fixed; }
-.schedule th:nth-child(1) { width: 46px; }
-.schedule th:nth-child(2) { width: 90px; }
-.schedule th:nth-child(4) { width: 28%; }
-.schedule td:first-child, .schedule td:nth-child(3) { font-size: 18.4px; font-weight: 700; }
-@media (max-width: 480px) { .info th { width: 6em; } }
