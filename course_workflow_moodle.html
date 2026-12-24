@@ -1,0 +1,9 @@
+<iframe id="course-workflow-embed" src="https://yasukitachibana.github.io/course_workflow.html" title="ワークフロー" style="display:block; width:100%; height:1150px; border:0;"></iframe>
+<script>
+window.addEventListener('message', function (e) {
+  var f = document.getElementById('course-workflow-embed');
+  if (f && e.source === f.contentWindow && e.origin === 'https://yasukitachibana.github.io' && e.data && e.data.courseHeight > 0) {
+    f.style.height = Math.ceil(e.data.courseHeight) + 'px';
+  }
+});
+</script>
