@@ -29,11 +29,10 @@ body { color: #212529; font-size: 16px; }
     .arrow::before { content: "↓"; }
 }
 
-/* Course info: text with a truss drawing on the right (above the text on narrow screens) */
-.info { display: flex; align-items: center; gap: 40px; }
+/* Course info: text with a small drawing on the right (hidden when there is no room beside the text) */
+.info { display: flex; align-items: center; gap: 30px; }
 .info ul { flex: 0 1 auto; }
-.truss { flex: 0 0 200px; width: 200px; margin-bottom: 25px; }
-@media (max-width: 760px) {
-    .info { flex-direction: column; align-items: flex-start; gap: 0; }
-    .truss { order: -1; flex: none; width: 150px; margin-bottom: 12px; }
+.truss { flex: 0 0 170px; width: 170px; margin-bottom: 25px; }
+@media (max-width: 660px) {
+    .truss { display: none; }
 }
