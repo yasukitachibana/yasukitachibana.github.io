@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="機械構造の力学入門 (Introduction to Structural Mechanics): 講義ノートの目次">
+    <meta name="author" content="Yasuki Tachibana">
+
+    <title>機械構造の力学入門 | Yasuki Tachibana</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Fonts -->
+    <link href="../../vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <!-- Theme CSS -->
+    <link href="../../css/grayscale.min.css" rel="stylesheet">
+
+    <style>
+        #textbook { padding-top: 130px; }
+        #textbook h2 { margin-bottom: 15px; }
+        #textbook h3 { margin: 40px 0 30px; }
+        .btn-sub { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 1px; }
+        .toc-chapter { margin-bottom: 30px; }
+        .toc-chapter a { display: flex; align-items: baseline; padding: 4px 0; }
+        .toc-main .toc-chapter { margin-bottom: 14px; }
+        .toc-head { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+        .toc-item { font-size: 16px; color: white; }
+        .toc-num { flex: 0 0 48px; }
+        .toc-title { flex: 1; }
+        @media (min-width: 992px) {
+            .toc-columns { column-count: 2; column-gap: 60px; }
+            .toc-chapter { break-inside: avoid; }
+        }
+
+        /* Embedded mode (textbook.html?embed=1), used from Moodle */
+        html.embed { --text: #212529; --link: #0f6cbf; --bg: transparent; --size: 16px; }
+        html.embed, html.embed body { background: var(--bg); height: auto; }
+        html.embed body { color: var(--text); }
+        html.embed #textbook p, html.embed #textbook .toc-item { font-size: var(--size); }
+        html.embed #textbook .toc-head { font-size: calc(var(--size) * 1.15); }
+        html.embed nav, html.embed footer, html.embed .embed-hide { display: none; }
+        html.embed #textbook { width: 100%; padding: 10px 15px 1px; }
+        html.embed #textbook a { color: var(--link); }
+        html.embed #textbook .text-center { text-align: left; }
+        html.embed #textbook .col-lg-offset-1 { margin-left: 0; }
+        html.embed #textbook .btn { padding: 0; border: 0; background: none; color: var(--link); font-size: calc(var(--size) * 1.25); font-weight: 700; white-space: normal; }
+        html.embed #textbook .btn:hover, html.embed #textbook .btn:focus { text-decoration: underline; }
+        html.embed #textbook .btn .fa { margin-right: 6px; }
+        html.embed #textbook .btn-sub { display: inline; margin-left: 8px; font-weight: 400; }
+        @media (min-width: 600px) {
+            html.embed .toc-columns { column-count: 2; column-gap: 40px; }
+            html.embed .toc-chapter { break-inside: avoid; }
+            html.embed .toc-num { flex-basis: 36px; }
+        }
+    </style>
+
+    <script>
+        // Options: text, link, bg (color name or hex without #), size (px)
+        // e.g. textbook.html?embed=1&text=333333&link=c00000&size=18
+        (function (root) {
+            if (!/[?&]embed=1(&|$)/.test(location.search)) return;
+            root.className += ' embed';
+            ['text', 'link', 'bg', 'size'].forEach(function (key) {
+                var m = location.search.match(new RegExp('[?&]' + key + '=([0-9a-zA-Z]+)(&|$)'));
+                if (!m) return;
+                var value = m[1];
+                if (key === 'size') {
+                    if (!/^\d{1,2}$/.test(value)) return;
+                    value += 'px';
+                } else if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) {
+                    value = '#' + value;
+                }
+                root.style.setProperty('--' + key, value);
+            });
+        })(document.documentElement);
+    </script>
+
+</head>
+
+<body id="page-top">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-custom navbar-fixed-top top-nav-collapse" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+                    Menu <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="../../index.html">
+                    <i class="fa fa-chevron-circle-left"></i>
+                    <span class="light">YASUKI</span> TACHIBANA
+                </a>
+            </div>
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../index.html#publications">Publications</a></li>
+                    <li><a href="../../index.html#presentations">Presentations</a></li>
+                    <li><a href="../../index.html#gallery">Gallery</a></li>
+                    <li><a href="../../index.html#notes">Notes</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="textbook" class="container">
+
+        <div class="text-center">
+            <h2 class="embed-hide">機械構造の力学入門</h2>
+            <p class="embed-hide">Introduction to Structural Mechanics</p>
+            <p>
+                <a href="../../files/IntroStructuralMechanics_Textbook.pdf" class="btn btn-default btn-lg">
+                    <i class="fa fa-file-pdf-o"></i> 講義ノート全文
+                    <span class="btn-sub">Full Textbook</span></a>
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-10 col-lg-offset-1">
+                <h3 class="text-center">Contents</h3>
+                <div class="toc-columns toc-main">
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter*.1&amp;pagemode=none"><span class="toc-title">支持物一覧</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.0&amp;pagemode=none"><span class="toc-num">0</span><span class="toc-title">力学の知識の確認</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.1&amp;pagemode=none"><span class="toc-num">1</span><span class="toc-title">静力学の基礎, 共点力</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.2&amp;pagemode=none"><span class="toc-num">2</span><span class="toc-title">平行でない 3 力のつり合い</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.3&amp;pagemode=none"><span class="toc-num">3</span><span class="toc-title">モーメント法</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.4&amp;pagemode=none"><span class="toc-num">4</span><span class="toc-title">平行な力</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.5&amp;pagemode=none"><span class="toc-num">5</span><span class="toc-title">一般的な平面内の力</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.6&amp;pagemode=none"><span class="toc-num">6</span><span class="toc-title">重心, 図心</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.7&amp;pagemode=none"><span class="toc-num">7</span><span class="toc-title">図心の応用</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.8&amp;pagemode=none"><span class="toc-num">8</span><span class="toc-title">摩擦</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.9&amp;pagemode=none"><span class="toc-num">9</span><span class="toc-title">トラス</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.10&amp;pagemode=none"><span class="toc-num">10</span><span class="toc-title">フレーム</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.11&amp;pagemode=none"><span class="toc-num">11</span><span class="toc-title">空間における力のつり合い</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.12&amp;pagemode=none"><span class="toc-num">12</span><span class="toc-title">仮想仕事の原理</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.13&amp;pagemode=none"><span class="toc-num">13</span><span class="toc-title">弾性体の力のつり合い I</span></a>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=chapter.14&amp;pagemode=none"><span class="toc-num">14</span><span class="toc-title">弾性体の力のつり合い II</span></a>
+                </div>
+                </div>
+
+                <h3 class="text-center">Appendix</h3>
+                <div class="toc-columns">
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=appendix.A&amp;pagemode=none"><span class="toc-num">A</span><span class="toc-title">基礎事項の補足</span></a>
+                    <ul class="list-unstyled">
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.A.1&amp;pagemode=none"><span class="toc-num">A.1</span><span class="toc-title">ベクトルの演算, 内積, 外積</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.A.2&amp;pagemode=none"><span class="toc-num">A.2</span><span class="toc-title">重積分</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.A.3&amp;pagemode=none"><span class="toc-num">A.3</span><span class="toc-title">重心の運動と重心のまわりの運動への分解</span></a></li>
+                    </ul>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=appendix.B&amp;pagemode=none"><span class="toc-num">B</span><span class="toc-title">諸定理と証明</span></a>
+                    <ul class="list-unstyled">
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.B.1&amp;pagemode=none"><span class="toc-num">B.1</span><span class="toc-title">バリニオンの定理</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.B.2&amp;pagemode=none"><span class="toc-num">B.2</span><span class="toc-title">平行でない 3 力のつり合い定理 (3 次元)</span></a></li>
+                    </ul>
+                </div>
+                <div class="toc-chapter">
+                    <a class="toc-head" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=appendix.C&amp;pagemode=none"><span class="toc-num">C</span><span class="toc-title">仮想仕事の原理の発展</span></a>
+                    <ul class="list-unstyled">
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.C.1&amp;pagemode=none"><span class="toc-num">C.1</span><span class="toc-title">仮想仕事と拘束</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.C.2&amp;pagemode=none"><span class="toc-num">C.2</span><span class="toc-title">仮想仕事の原理の一般的な定式化</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.C.3&amp;pagemode=none"><span class="toc-num">C.3</span><span class="toc-title">ニュートン力学から仮想仕事を経て, 解析力学の最小作用の原理へ</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.C.4&amp;pagemode=none"><span class="toc-num">C.4</span><span class="toc-title">解析力学の最小作用の原理から出発し, 仮想仕事の原理へ</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.C.5&amp;pagemode=none"><span class="toc-num">C.5</span><span class="toc-title">仮想仕事の原理からカスティリアノの定理へ</span></a></li>
+                        <li><a class="toc-item" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.C.6&amp;pagemode=none"><span class="toc-num">C.6</span><span class="toc-title">正則な拘束条件</span></a></li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center embed-hide">
+            <br>
+            <p>
+                <a href="../../index.html#notes" class="btn btn-default btn-lg">
+                    <i class="fa fa-chevron-circle-left"></i> BACK</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            YASUKI TACHIBANA
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="../../vendor/jquery/jquery.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="../../vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Embedded mode: open links in new tabs and report the content height to the parent page -->
+    <script>
+        (function () {
+            if (!/(^| )embed( |$)/.test(document.documentElement.className)) return;
+            var section = document.getElementById('textbook');
+            $(section).find('a').attr({ target: '_blank', rel: 'noopener' });
+            function report() {
+                parent.postMessage({ textbookHeight: Math.ceil(section.getBoundingClientRect().height) }, '*');
+            }
+            $(window).on('load resize', report);
+            if (window.ResizeObserver) new ResizeObserver(report).observe(section);
+            report();
+        })();
+    </script>
+
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-/* Shared by course_info.html and course_workflow.html (embedded in Moodle).
+/* Shared by the info.html and workflow.html of every course (embedded in Moodle).
    Loaded after Bootstrap and grayscale.min.css; matches textbook.html?embed=1.
    Plain text only: no tables, borders or lines */
 html, body { height: auto; background: transparent; }
