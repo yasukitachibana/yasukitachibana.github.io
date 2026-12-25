@@ -1,28 +1,28 @@
-/* Public course page (<course>/index.html): shows the course's own pages one after another.
-   Made for PC browsers: uses the full window width, with two columns at the top */
+/* Public course page (<course>/index.html): the course's own pages one after another,
+   laid out as in Moodle (a 760px column) and enlarged by --s on wide screens */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { --side: clamp(15px, 4vw, 72px); margin: 0; background: #fff; color: #212529; font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; }
+body { --s: 1; margin: 0; background: #fff; color: #212529; font: calc(16px * var(--s))/1.6 "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; }
+@media (min-width: 1000px) { body { --s: 1.2; } }
+@media (min-width: 1300px) { body { --s: 1.35; } }
+@media (min-width: 1800px) { body { --s: 1.5; } }
 a { color: #0f6cbf; text-decoration: none; }
 a:hover { text-decoration: underline; }
-header { padding: 36px var(--side) 0; }
-h1 { margin: 0; font-size: 34px; line-height: 1.3; }
-header p { margin: 4px 0 0; }
+header, nav ul, main, footer { width: 100%; max-width: calc(760px * var(--s)); margin: 0 auto; }
+/* 15px: the side padding inside the embedded pages */
+header, footer { padding: 2em calc(15px * var(--s)) 0; }
+footer { padding-bottom: 3em; }
+h1 { margin: 0; font-size: 1.9em; line-height: 1.3; }
+header p { margin: .25em 0 0; }
 header p span { margin-right: 1.5em; }
-nav { position: sticky; top: 0; z-index: 1; background: #fff; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 12px 0 0; padding: 8px var(--side); list-style: none; }
-nav a { display: block; padding: 4px 0; font-weight: 700; }
-/* The embedded pages have their own 15px side padding */
-main { padding: 0 calc(var(--side) - 15px); }
-section { scroll-margin-top: 50px; padding-top: 12px; }
-iframe { display: block; width: 100%; border: 0; }
-footer { padding: 24px var(--side) 48px; }
-@media (min-width: 1200px) {
-    .top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 40px; align-items: start; }
-}
+nav { position: sticky; top: 0; z-index: 1; margin-top: .75em; background: #fff; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.6em; padding: .4em calc(15px * var(--s)); list-style: none; }
+nav a { display: block; padding: .2em 0; font-weight: 700; }
+/* --h: height of the embedded page, set by course-page.js */
+section { height: calc(var(--h) * var(--s)); margin-top: 1em; scroll-margin-top: 3em; }
+iframe { display: block; width: calc(100% / var(--s)); height: var(--h); border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
 @media (max-width: 640px) {
-    header { padding-top: 24px; }
-    h1 { font-size: 26px; }
-    nav ul { gap: 0 16px; }
-    section { scroll-margin-top: 84px; }
+    h1 { font-size: 1.6em; }
+    nav ul { gap: 0 1em; }
+    section { scroll-margin-top: 5em; }
 }
