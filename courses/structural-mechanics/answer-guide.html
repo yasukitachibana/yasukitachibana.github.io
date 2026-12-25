@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>答案の書き方 | 機械構造の力学入門</title>
+    <link href="../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../../css/grayscale.min.css" rel="stylesheet">
+    <link href="../../vendor/katex/katex.min.css" rel="stylesheet">
+    <link href="../common/course.css?v=10" rel="stylesheet">
+    <link href="../common/answer-guide.css?v=1" rel="stylesheet">
+</head>
+
+<body>
+    <!-- $...$ は TeX (KaTeX) -->
+    <main id="course">
+        <h2>答案の書き方</h2>
+        <p><b>答案は, 人に読んでもらう説明です.</b> 答えの値だけでなく, 何について, どう考えて, その答えになったのかが, 読む人に伝わるように書いてください.</p>
+        <p><b>解き方は自由です.</b> このページは, 特定の解法を押し付けるものではありません. 講義と違う解き方でも, 筋道が通っていて, それが読む人に伝われば構いません. どの解き方でも大切にしてほしいのは, 次の 3 つです.</p>
+        <ol>
+            <li><b>つり合いを考える物体や部分について, 必ず自由体線図を描く.</b> 余計な物体は描きません.</li>
+            <li><b>つり合いの式は, 力とモーメントの両方について立てる.</b> モーメントの式が必要ないときは, なぜ必要ないのかを書いて省略します.</li>
+            <li><b>考え方と途中の式を書く.</b> 読む人が, 順に追えるようにします.</li>
+        </ol>
+
+        <h3>1. 自由体線図</h3>
+        <ul>
+            <li><b>つり合いを考える物体や部分だけを描く.</b> 壁, 床, 糸, 支点などは描かず, そこから受ける力 (反力や張力) に置き換えます. 支点ごとの反力の向きは, 講義ノートの<a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#page=3&amp;pagemode=none">「支持物一覧」</a>にあります.</li>
+            <li><b>働く力をすべて描く.</b> 作用点から矢印を描き, $W$, $T$, $N$ のように名前をつけます. 重力も忘れずに.</li>
+            <li><b>式を立てる物体や部分ごとに, 別々に描く.</b> 全体の式を立てるなら全体の図を, 一部分の式を立てるならその部分の図を描きます. 物体どうしが及ぼし合う力は, 同じ文字を使い, 互いに逆向きに描きます.</li>
+        </ul>
+        <div class="figs">
+            <figure><figcaption>問題</figcaption><svg viewBox="0 16 240 180" role="img" aria-label="壁と糸で支えられた球の図"><g transform="translate(40 0)"><line x1="60.0" y1="20.0" x2="60.0" y2="190.0" stroke="#1c1c1c" stroke-width="1.8"/><line x1="60.0" y1="24.0" x2="52.0" y2="32.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="35.0" x2="52.0" y2="43.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="46.0" x2="52.0" y2="54.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="57.0" x2="52.0" y2="65.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="68.0" x2="52.0" y2="76.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="79.0" x2="52.0" y2="87.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="90.0" x2="52.0" y2="98.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="101.0" x2="52.0" y2="109.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="112.0" x2="52.0" y2="120.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="123.0" x2="52.0" y2="131.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="134.0" x2="52.0" y2="142.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="145.0" x2="52.0" y2="153.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="156.0" x2="52.0" y2="164.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="167.0" x2="52.0" y2="175.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="178.0" x2="52.0" y2="186.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="71.1" x2="76.4" y2="103.3" stroke="#1c1c1c" stroke-width="2"/><circle cx="90" cy="130" r="30" fill="#d6d7da" stroke="#1c1c1c" stroke-width="1.8"/><circle cx="90" cy="130" r="2.6" fill="#1c1c1c"/><circle cx="60" cy="130" r="2.6" fill="#1c1c1c"/><circle cx="60" cy="71.12168483484548" r="2.6" fill="#1c1c1c"/><text class="m" x="92" y="150" fill="#1c1c1c" font-size="15" text-anchor="middle">C</text><text class="m" x="44" y="135" fill="#1c1c1c" font-size="15" text-anchor="middle">A</text><text class="m" x="44" y="75.12168483484548" fill="#1c1c1c" font-size="15" text-anchor="middle">B</text><line x1="60.0" y1="71.1" x2="60.0" y2="105.1" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/><text class="m" x="69" y="102.12168483484548" fill="#1c1c1c" font-size="15" text-anchor="middle">α</text><text x="128" y="135" fill="#1c1c1c" font-size="13" text-anchor="start">重さ W</text></g></svg></figure>
+            <figure><figcaption class="ok">○ 球と力だけ</figcaption><svg viewBox="0 16 240 180" role="img" aria-label="球だけを描き, 重力 W, 張力 T, 垂直抗力 N を描いた自由体線図"><g transform="translate(40 0)"><circle cx="90" cy="130" r="30" fill="#d6d7da" stroke="#1c1c1c" stroke-width="1.8"/><circle cx="90" cy="130" r="2.6" fill="#1c1c1c"/><line x1="90.0" y1="130.0" x2="90.0" y2="181.0" stroke="#008080" stroke-width="3.2"/><path d="M90.0 192.0L84.5 181.0L95.5 181.0Z" fill="#008080"/><text class="m" x="106" y="188" fill="#008080" font-size="19" text-anchor="middle">W</text><line x1="12.0" y1="130.0" x2="49.0" y2="130.0" stroke="#008080" stroke-width="3.2"/><path d="M60.0 130.0L49.0 135.5L49.0 124.5Z" fill="#008080"/><text class="m" x="30" y="120" fill="#008080" font-size="19" text-anchor="middle">N</text><line x1="76.4" y1="103.3" x2="53.2" y2="57.8" stroke="#008080" stroke-width="3.2"/><path d="M48.2 48.0L58.1 55.3L48.3 60.3Z" fill="#008080"/><text class="m" x="70.3802850078136" y="57.26980427434896" fill="#008080" font-size="19" text-anchor="middle">T</text></g></svg></figure>
+            <figure><figcaption class="ng">× 壁と糸が残っている</figcaption><svg viewBox="0 16 240 180" role="img" aria-label="壁と糸を消さずに力を描いた, 間違った図"><g transform="translate(40 0)"><line x1="60.0" y1="20.0" x2="60.0" y2="190.0" stroke="#1c1c1c" stroke-width="1.8"/><line x1="60.0" y1="24.0" x2="52.0" y2="32.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="35.0" x2="52.0" y2="43.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="46.0" x2="52.0" y2="54.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="57.0" x2="52.0" y2="65.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="68.0" x2="52.0" y2="76.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="79.0" x2="52.0" y2="87.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="90.0" x2="52.0" y2="98.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="101.0" x2="52.0" y2="109.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="112.0" x2="52.0" y2="120.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="123.0" x2="52.0" y2="131.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="134.0" x2="52.0" y2="142.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="145.0" x2="52.0" y2="153.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="156.0" x2="52.0" y2="164.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="167.0" x2="52.0" y2="175.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="178.0" x2="52.0" y2="186.0" stroke="#1c1c1c" stroke-width="1"/><line x1="60.0" y1="71.1" x2="76.4" y2="103.3" stroke="#1c1c1c" stroke-width="2"/><circle cx="90" cy="130" r="30" fill="#d6d7da" stroke="#1c1c1c" stroke-width="1.8"/><circle cx="90" cy="130" r="2.6" fill="#1c1c1c"/><line x1="90.0" y1="130.0" x2="90.0" y2="181.0" stroke="#008080" stroke-width="3.2"/><path d="M90.0 192.0L84.5 181.0L95.5 181.0Z" fill="#008080"/><text class="m" x="106" y="188" fill="#008080" font-size="19" text-anchor="middle">W</text><line x1="12.0" y1="130.0" x2="49.0" y2="130.0" stroke="#008080" stroke-width="3.2"/><path d="M60.0 130.0L49.0 135.5L49.0 124.5Z" fill="#008080"/><text class="m" x="30" y="120" fill="#008080" font-size="19" text-anchor="middle">N</text><line x1="76.4" y1="103.3" x2="53.2" y2="57.8" stroke="#008080" stroke-width="3.2"/><path d="M48.2 48.0L58.1 55.3L48.3 60.3Z" fill="#008080"/><text class="m" x="70.3802850078136" y="57.26980427434896" fill="#008080" font-size="19" text-anchor="middle">T</text></g></svg></figure>
+        </div>
+        <ul>
+            <li><b>向きのわからない反力は, 成分 $X$, $Y$ に分けて描けばよい.</b> 1 本の矢印で描くなら, つり合いと矛盾しない向きにします. 例えば, 平行でない 3 力がつり合うとき, 作用線は 1 点で交わります.</li>
+        </ul>
+        <div class="figs two">
+            <figure><figcaption class="ok">○ 1 点で交わる</figcaption><svg viewBox="0 16 240 180" role="img" aria-label="反力の作用線が, W と P の作用線の交点であるローラーの頂点を通る, 正しい自由体線図"><circle cx="105" cy="105" r="50" fill="#d6d7da" stroke="#1c1c1c" stroke-width="1.8"/><circle cx="105" cy="105" r="2.6" fill="#1c1c1c"/><text class="m" x="91" y="111" fill="#1c1c1c" font-size="15" text-anchor="middle">C</text><line x1="149.1" y1="128.5" x2="105.0" y2="55.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="105.0" y1="105.0" x2="105.0" y2="166.0" stroke="#008080" stroke-width="3.2"/><path d="M105.0 177.0L99.5 166.0L110.5 166.0Z" fill="#008080"/><text class="m" x="88" y="175" fill="#008080" font-size="19" text-anchor="middle">W</text><line x1="105.0" y1="105.0" x2="105.0" y2="55.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="105.0" y1="55.0" x2="156.0" y2="55.0" stroke="#008080" stroke-width="3.2"/><path d="M167.0 55.0L156.0 60.5L156.0 49.5Z" fill="#008080"/><text class="m" x="157" y="46" fill="#008080" font-size="19" text-anchor="middle">P</text><circle cx="105" cy="55" r="2.6" fill="#1c1c1c"/><line x1="179.0" y1="178.2" x2="154.8" y2="137.9" stroke="#008080" stroke-width="3.2"/><path d="M149.1 128.5L159.5 135.1L150.1 140.7Z" fill="#008080"/><circle cx="149.14737964294636" cy="128.47357813929455" r="2.6" fill="#1c1c1c"/><text class="m" x="162.14737964294636" y="124.47357813929455" fill="#1c1c1c" font-size="15" text-anchor="middle">A</text><text class="m" x="199.0195879877295" y="170.18928158001705" fill="#008080" font-size="19" text-anchor="middle">R<tspan class="r" font-size="13" dy="4">A</tspan></text></svg></figure>
+            <figure><figcaption class="ng">× 1 点で交わらない</figcaption><svg viewBox="0 16 240 180" role="img" aria-label="反力の作用線がローラーの中心を通る, 間違った自由体線図"><circle cx="105" cy="105" r="50" fill="#d6d7da" stroke="#1c1c1c" stroke-width="1.8"/><circle cx="105" cy="105" r="2.6" fill="#1c1c1c"/><text class="m" x="91" y="111" fill="#1c1c1c" font-size="15" text-anchor="middle">C</text><line x1="149.1" y1="128.5" x2="105.0" y2="105.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="105.0" y1="105.0" x2="105.0" y2="166.0" stroke="#008080" stroke-width="3.2"/><path d="M105.0 177.0L99.5 166.0L110.5 166.0Z" fill="#008080"/><text class="m" x="88" y="175" fill="#008080" font-size="19" text-anchor="middle">W</text><line x1="105.0" y1="105.0" x2="105.0" y2="55.0" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="105.0" y1="55.0" x2="156.0" y2="55.0" stroke="#008080" stroke-width="3.2"/><path d="M167.0 55.0L156.0 60.5L156.0 49.5Z" fill="#008080"/><text class="m" x="157" y="46" fill="#008080" font-size="19" text-anchor="middle">P</text><circle cx="105" cy="55" r="2.6" fill="#1c1c1c"/><line x1="200.4" y1="155.7" x2="158.9" y2="133.6" stroke="#008080" stroke-width="3.2"/><path d="M149.1 128.5L161.4 128.8L156.3 138.5Z" fill="#008080"/><circle cx="149.14737964294636" cy="128.47357813929455" r="2.6" fill="#1c1c1c"/><text class="m" x="162.14737964294636" y="124.47357813929455" fill="#1c1c1c" font-size="15" text-anchor="middle">A</text><text class="m" x="220.35834002876413" y="147.70292878087622" fill="#008080" font-size="19" text-anchor="middle">R<tspan class="r" font-size="13" dy="4">A</tspan></text></svg></figure>
+        </div>
+        <p class="note">ローラーの頂点を水平に引き, 段差の角 A を乗り越え始める瞬間. 床からは離れるので, 働く力は $W$, $P$, $R_{\mathrm A}$ の 3 つです. $W$ と $P$ の作用線は頂点で交わるので, $R_{\mathrm A}$ の作用線も頂点を通ります. 中心 C は通りません.</p>
+
+        <h3>2. つり合いの式</h3>
+        <ul>
+            <li><b>力のつり合いとモーメントのつり合いの, 両方を考える.</b> 剛体のつり合いには, 両方が必要です.</li>
+            <li><b>モーメントの式を省略するときは, 理由を書く.</b> 例えば, 次のように書きます.
+                <ul class="says">
+                    <li>「すべての力の作用線が点 C で交わるので, モーメントのつり合いは自動的に満たされる.」</li>
+                    <li>「節点に働く力はすべて 1 点に作用するので, 力のつり合いだけを考えればよい.」 (トラスの節点法)</li>
+                </ul>
+            </li>
+            <li><b>すべての項を左辺に集め, 右辺を 0 にする.</b> 「働く力の和が 0」というつり合いの意味が, そのまま式に表れます.
+                <div class="eqs">
+                    <p><b class="ok">○</b> $T\cos\alpha-W=0$</p>
+                    <p><b class="ng">×</b> $T\cos\alpha=W$</p>
+                </div>
+            </li>
+            <li><b>何の式かを書く.</b> 力の式には正の向き ($\rightarrow$, $\uparrow$ など) を, モーメントの式にはどの点のまわりかを, 式の前に書きます. 物体が複数あるときは, どの物体の式かも書きます.</li>
+            <li><b>モーメントは, 反時計回りを正とする.</b> 中心の点はどこに選んでも構いません.</li>
+            <li><b>図から求めるとき (図式解法) は, 式の代わりに, 閉じた力の多角形 (自由ベクトルの図) を描く.</b> 辺の比を使うときは, どの三角形とどの三角形が相似なのかも書きます.</li>
+        </ul>
+
+        <h3>3. 計算と答え</h3>
+        <ul>
+            <li><b>途中の式を省略しすぎない.</b> 何を何に代入したのかなど, 短い言葉も添えます. 途中が書いてあれば, 答えが違っていても, どこまで正しく解けているかがわかります.</li>
+            <li><b>答えは, 問題で与えられた文字で表す.</b> 自分で置いた文字 ($T$, $N$ など) を残さないようにします.</li>
+            <li><b>反力は, 大きさと向きを答える.</b> 成分 $X$, $Y$ で求めたときの大きさは $\sqrt{X^2+Y^2}$ です.</li>
+            <li><b>答えが負になったら, 力は図に描いた向きと逆向き.</b> 計算間違いとは限りません.</li>
+        </ul>
+
+        <h3>答案の例</h3>
+        <p>書き方の一例です. この通りの解き方や言葉づかいでなくても構いません.</p>
+        <p><b>問題:</b> 重さ $W$ の球が, 滑らかな壁と糸で支えられている (上の図). 糸の延長線は球の中心 C を通り, 鉛直と角 $\alpha$ をなす. 糸の張力の大きさ $T$ と, 壁から受ける垂直抗力の大きさ $N$ を求めよ.</p>
+        <div class="answer">
+            <p>球の自由体線図は, 次のようになる.</p>
+            <figure><svg viewBox="0 16 240 180" role="img" aria-label="球だけを描き, 重力 W, 張力 T, 垂直抗力 N を描いた自由体線図"><g transform="translate(40 0)"><circle cx="90" cy="130" r="30" fill="#d6d7da" stroke="#1c1c1c" stroke-width="1.8"/><circle cx="90" cy="130" r="2.6" fill="#1c1c1c"/><line x1="90.0" y1="130.0" x2="90.0" y2="181.0" stroke="#008080" stroke-width="3.2"/><path d="M90.0 192.0L84.5 181.0L95.5 181.0Z" fill="#008080"/><text class="m" x="106" y="188" fill="#008080" font-size="19" text-anchor="middle">W</text><line x1="12.0" y1="130.0" x2="49.0" y2="130.0" stroke="#008080" stroke-width="3.2"/><path d="M60.0 130.0L49.0 135.5L49.0 124.5Z" fill="#008080"/><text class="m" x="30" y="120" fill="#008080" font-size="19" text-anchor="middle">N</text><line x1="76.4" y1="103.3" x2="53.2" y2="57.8" stroke="#008080" stroke-width="3.2"/><path d="M48.2 48.0L58.1 55.3L48.3 60.3Z" fill="#008080"/><text class="m" x="70.3802850078136" y="57.26980427434896" fill="#008080" font-size="19" text-anchor="middle">T</text></g></svg></figure>
+            <p>3 つの力の作用線はすべて C で交わるので, C まわりのモーメントのつり合いは自動的に満たされる. よって, 力のつり合いだけを考える.</p>
+            <p>$\rightarrow:\ N-T\sin\alpha=0$ … (1)</p>
+            <p>$\uparrow:\ T\cos\alpha-W=0$ … (2)</p>
+            <p>(2) より, $T=\dfrac{W}{\cos\alpha}$</p>
+            <p>これを (1) に代入して, $N=T\sin\alpha=\dfrac{W}{\cos\alpha}\sin\alpha=W\tan\alpha$</p>
+            <p><b>答:</b> $T=\dfrac{W}{\cos\alpha}$, $N=W\tan\alpha$</p>
+        </div>
+        <p>同じ問題を図式解法で解くこともできます. 講義ノートの<a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://yasukitachibana.github.io/files/IntroStructuralMechanics_Textbook.pdf#nameddest=section.1.5&amp;pagemode=none">Section 1.5「共点力の例題」</a>にあります.</p>
+
+        <h3>問題の種類ごとの補足</h3>
+        <ul>
+            <li><b>摩擦:</b> 摩擦力は, 摩擦がなければ物体が動く向きと, 逆向きに描きます. $F=\mu N$ とおけるのは, すべり出す直前とすべっているときだけです.</li>
+            <li><b>トラス:</b> 部材の力はすべて引張と仮定し, 節点から出ていく向きに描くと, 符号が混乱しません. 答えが負なら圧縮です. 節点法なら節点ごとの, 切断法なら切り離した部分の自由体線図を描きます.</li>
+            <li><b>フレーム:</b> 部材ごとのつり合いを考えるときは, 部材ごとに分けて自由体線図を描きます. ピンで及ぼし合う力は, 2 つの部材で互いに逆向きです.</li>
+            <li><b>空間:</b> 自由体線図に座標軸も描きます. 力の式 3 つ ($x$, $y$, $z$ 方向) と, モーメントの式 3 つ ($x$, $y$, $z$ 軸まわり) が基本です.</li>
+            <li><b>弾性体:</b> 全体のほかに, 切り離した部分の自由体線図も描きます. 伸び縮みについての条件 (全体の伸びが 0 など) も, 式で書きます.</li>
+            <li><b>解き方の指定がある問題:</b> 「仮想仕事の原理を用いて」などと書かれているときだけは, その方法で解いてください.</li>
+        </ul>
+    </main>
+    <script src="../../vendor/katex/katex.min.js"></script>
+    <script>
+        // $...$ を数式にする
+        document.querySelectorAll('#course p, #course li, #course li b').forEach(function (el) {
+            [].slice.call(el.childNodes).forEach(function (n) {
+                if (n.nodeType !== 3 || n.data.indexOf('$') < 0) return;
+                var box = document.createElement('span');
+                n.data.split('$').forEach(function (s, i) {
+                    var part = box.appendChild(document.createElement('span'));
+                    if (i % 2) katex.render(s, part, { throwOnError: false }); else part.textContent = s;
+                });
+                n.replaceWith(box);
+            });
+        });
+    </script>
+    <script src="../common/course-embed.js"></script>
+</body>
+
+</html>

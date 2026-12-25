@@ -1,0 +1,23 @@
+/* How to write answers (<course>/answer-guide.html), loaded after course.css */
+#course h2, #course h3 { text-transform: none; letter-spacing: 0; }
+#course h3 { margin: 36px 0 12px; font-size: 20px; font-weight: 700; text-align: left; }
+#course p, #course li { line-height: 1.8; }
+#course p { margin-bottom: 12px; }
+#course ol { margin: 0 0 12px; padding-left: 1.6em; }
+#course ul { margin-bottom: 12px; padding-left: 1.2em; list-style: disc; }
+#course li b { margin-right: 0; }
+#course .katex { font-size: 1.08em; }
+#course .ok { color: #1b6e3c; }
+#course .ng { color: #c62828; }
+#course .eqs { display: flex; flex-wrap: wrap; gap: 0 36px; }
+#course .eqs p { margin: 4px 0; }
+#course .figs { display: flex; flex-wrap: wrap; gap: 14px 20px; margin: 8px 0 16px; }
+#course .figs figure { flex: 0 1 220px; min-width: 150px; margin: 0; }
+#course figcaption { margin-bottom: 4px; font-size: 15px; font-weight: 700; text-align: center; }
+#course figure svg { display: block; width: 100%; max-width: 240px; height: auto; }
+#course .answer { margin: 0 0 16px; padding: 16px 18px 6px; border-radius: 4px; background: #eef2f6; }
+#course .answer figure { margin: 0 0 12px; }
+#course svg text { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+#course svg .m { font-family: KaTeX_Math, serif; font-style: italic; }
+#course svg .r { font-family: KaTeX_Main, serif; font-style: normal; }
+#course .says { margin: 4px 0 8px; padding-left: 0; list-style: none; }
