@@ -49,3 +49,14 @@
     #course .group.wide .panel { margin-left: 0; flex-basis: 100%; }
 }
 @media print { #course .tools, #course .bar button, #course .more { display: none; } }
+
+/* glossary.html?theme=dark: the list on a black page. The explanations stay light, because the figures are drawn in black */
+html.dark body { color: #fff; }
+html.dark #course h2 { display: none; }
+html.dark #course .words > button, html.dark #course .more { color: #42dca3; }
+html.dark #course .words > button[aria-expanded="true"] { color: #212529; }
+html.dark #course .group h3, html.dark #course .note { color: #adb5bd; }
+html.dark #course .tools input { border-color: #42dca3; background: #000; color: #fff; }
+html.dark #course .tools input::placeholder { color: #adb5bd; }
+html.dark #course .panel { color: #212529; }
+html.dark #course :focus-visible { outline-color: #42dca3; }
