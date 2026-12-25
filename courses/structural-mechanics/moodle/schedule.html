@@ -1,0 +1,9 @@
+<iframe id="course-schedule-embed" src="https://yasukitachibana.github.io/courses/structural-mechanics/schedule.html" title="講義・試験スケジュール" style="display:block; width:100%; height:630px; border:0;"></iframe>
+<script>
+window.addEventListener('message', function (e) {
+  var f = document.getElementById('course-schedule-embed');
+  if (f && e.source === f.contentWindow && e.origin === 'https://yasukitachibana.github.io' && e.data && e.data.courseHeight > 0) {
+    f.style.height = Math.ceil(e.data.courseHeight) + 'px';
+  }
+});
+</script>
