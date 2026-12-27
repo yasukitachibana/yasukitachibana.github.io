@@ -11,6 +11,9 @@
 #course .group.wide { display: block; margin-bottom: 16px; }
 #course .words { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0 0 0 -8px; }
 #course .words > button { min-height: 38px; padding: 0 10px; border-radius: 4px 4px 0 0; line-height: 38px; }
+/* English search: one candidate per line, with the English name */
+#course .en .words > button { flex: 0 0 100%; padding: 6px 10px; line-height: 26px; }
+#course .words > button span { margin-left: 8px; font-size: 15px; font-weight: 400; color: #565e67; }
 #course .words > button:hover { text-decoration: underline; text-underline-offset: 3px; }
 #course .words > button[aria-expanded="true"] { background: #eef2f6; color: #212529; font-weight: 700; text-decoration: none; }
 
@@ -54,6 +57,7 @@
 html.dark body { color: #fff; }
 html.dark #course h2 { display: none; }
 html.dark #course .words > button, html.dark #course .more { color: #42dca3; }
+html.dark #course .words > button:not([aria-expanded="true"]) span { color: #adb5bd; }
 html.dark #course .words > button[aria-expanded="true"] { color: #212529; }
 html.dark #course .group h3, html.dark #course .note { color: #adb5bd; }
 html.dark #course .tools input { border-color: #42dca3; background: #000; color: #fff; }

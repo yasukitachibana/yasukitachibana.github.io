@@ -11,9 +11,9 @@
     var box = document.getElementById('glossary'), store = document.getElementById('entries');
     var ROWS = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつてと', 'なにぬねの', 'はひふへほ', 'まみむめも', 'やゆよ', 'らりるれろ', 'わをん'];
 
-    // かな: カタカナ→ひらがな, 「・」「–」は無視
+    // かな: カタカナ→ひらがな, 「・」「–」「'」は無視
     function hira(s) {
-        return s.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); }).replace(/([a-z])[-–]([a-z])/g, '$1 $2').replace(/[・･–-]/g, '').replace(/\s+/g, ' ').trim();
+        return s.normalize('NFKC').toLowerCase().replace(/['’‘]/g, '').replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); }).replace(/([a-z])[-–]([a-z])/g, '$1 $2').replace(/[・･–-]/g, '').replace(/\s+/g, ' ').trim();
     }
     // 並べるとき: 濁点, 小さい字, 長音の区別をなくす
     function plain(s) {
@@ -23,6 +23,7 @@
     function sound(s) {
         return plain(hira(s).replace(/づ/g, 'ず').replace(/ぢ/g, 'じ')).replace(/ /g, '').replace(/([おこそとのほもよろゆ])[うお]/g, '$1').replace(/([えけせてねへめれ])い/g, '$1');
     }
+    function english(s) { return /^[ -~–’]*[a-z][ -~–’]*$/i.test(s); }
     function kanji(s) { return s.replace(/[^\u4e00-\u9fff]/g, ''); }   // 送りがなの違いをなくす
     function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
     // q が s のどこかに現れるとみなしたときの, 文字の違いの数
@@ -40,6 +41,7 @@
         var name = el.querySelector('h3').textContent, yomi = el.dataset.yomi, see = (el.dataset.see || '').split(',').filter(Boolean).map(function (x) { return x.split(':'); }), alias = (el.dataset.alias || '').split(',').filter(Boolean);
         see.forEach(function (x) { alias = alias.concat(x.slice(0, 2)); });
         var d = { id: el.id, yomi: yomi, sort: plain(yomi), more: el.hasAttribute('data-more'), hide: el.hasAttribute('data-see-only'), keys: [name, yomi, el.dataset.en].map(hira), alias: alias.map(hira) };
+        d.name = name; d.en = [el.dataset.en].concat(alias.filter(english));
         d.sounds = [yomi].concat(alias).map(sound).filter(function (x) { return /^[ぁ-ん]+$/.test(x); });
         d.kanji = [name].concat(alias).map(kanji);
         d.all = hira(el.textContent.replace(/\$[^$]*\$/g, ''));
@@ -121,20 +123,21 @@
 
     // ---- さがす: 名前, よみ, 英語, 別の言い方. なければ, 聞こえ方の近いもの, 説明の中の言葉の順にさがす
     var q = document.getElementById('q'), note = document.getElementById('note'), more = document.getElementById('more'), full = false, hits = [];
-    function rank(t, keys) { // 0: 一致, 1: 始まりが一致, 2: 含む, 9: 違う
+    function rank(t, keys) { // 0: 一致, 1: 始まりが一致, 2: 英単語の始まりが一致, 3: 含む, 9: 違う
         var w = t.split(' ');
         return Math.min.apply(null, keys.map(function (k) {
-            return k === t ? 0 : k.indexOf(t) === 0 ? 1 : t.length > 1 && w.every(function (x) { return k.indexOf(x) >= 0; }) ? 2 : 9;
+            return k === t ? 0 : k.indexOf(t) === 0 ? 1 : english(t) && w.every(function (x) { return (' ' + k).indexOf(' ' + x) >= 0; }) ? 2 : t.length > 1 && w.every(function (x) { return k.indexOf(x) >= 0; }) ? 3 : 9;
         }).concat(9));
     }
     function best(f, max) {
         return list.map(function (d) { return [f(d), d]; }).filter(function (x) { return x[0] <= max; }).sort(function (a, b) { return a[0] - b[0]; });
     }
     function byName(t) {
-        var s = sound(t), k = kanji(t), r = best(function (d) { return d.alias.indexOf(t) >= 0 ? 0 : rank(t, d.keys); }, 2);
-        if (!r.length) r = best(function (d) { return rank(t, d.alias); }, 2);
-        if (!r.length && s.length > 1 && /^[ぁ-ん]+$/.test(s)) r = best(function (d) { return rank(s, d.sounds); }, 2);
-        if (!r.length && k.length > 1) r = best(function (d) { return rank(k, d.kanji); }, 2);
+        if (english(t)) return best(function (d) { return rank(t, d.en.map(hira)); }, t.length > 2 ? 3 : 2);   // 1, 2 文字では, 単語の始まりだけ
+        var s = sound(t), k = kanji(t), r = best(function (d) { return d.alias.indexOf(t) >= 0 ? 0 : rank(t, d.keys); }, 3);
+        if (!r.length) r = best(function (d) { return rank(t, d.alias); }, 3);
+        if (!r.length && s.length > 1 && /^[ぁ-ん]+$/.test(s)) r = best(function (d) { return rank(s, d.sounds); }, 3);
+        if (!r.length && k.length > 1) r = best(function (d) { return rank(k, d.kanji); }, 3);
         return r;
     }
     function search(t) {
@@ -147,20 +150,28 @@
         if (s.length > 4 && /^[ぁ-ん]+$/.test(s)) r = best(function (d) { return Math.min.apply(null, d.sounds.map(function (k) { return miss(s, k); })); }, s.length > 7 ? 2 : 1);
         return { hits: r, note: r.length ? 'もしかして' : '見つかりません。講義ノートの索引にない言葉かもしれません。' };
     }
-    function filter() {
-        var t = hira(q.value);
+    // 英語でさがしたとき: 候補に, 当たった英語も並べて見せる
+    function label(d, t) {
+        var en = d.en.filter(function (x) { return rank(t, [hira(x)]) < 9; })[0] || d.en[0], s = el('span', '', en);
+        s.lang = 'en'; d.btn.appendChild(document.createTextNode(' ')); d.btn.appendChild(s);
+    }
+    function filter(e) {
+        var t = hira(q.value), typing = e && e.isComposing;   // typing: 日本語入力の変換前
         if (/[ぁ-ん]/.test(t)) t = t.replace(/[a-z]{1,2}$/, '');   // ローマ字入力の途中
-        all.forEach(close); box.textContent = ''; hits = []; note.hidden = true;
-        more.hidden = !(!t || /^[a-z]{1,2}$/.test(t));
+        all.forEach(close); list.forEach(function (d) { d.btn.textContent = d.name; }); box.className = ''; box.textContent = ''; hits = []; note.hidden = true;
+        more.hidden = !(!t || typing && /^[a-z]{1,2}$/.test(t));
         if (!more.hidden) {
             more.textContent = full ? '主な用語だけを表示' : 'すべての用語を表示 (' + all.filter(function (d) { return !d.hide; }).length + ' 語)';
             return ROWS.forEach(function (r) { group(r[0], all.filter(function (d) { return !d.hide && (full || !d.more) && r.indexOf(d.sort[0]) >= 0; })); });
         }
         var r = search(t); hits = r.hits.map(function (x) { return x[1]; });
-        note.textContent = r.note; note.hidden = !r.note; group('', hits);
+        note.textContent = r.note; note.hidden = !r.note;
+        if (english(t)) { box.className = 'en'; hits.forEach(function (d) { label(d, t); }); }
+        group('', hits);
         if (hits.length === 1 || hits.length && r.hits[0][0] === 0) open(hits[0]);
     }
     q.addEventListener('input', filter);
+    q.addEventListener('compositionend', function () { if (/^[a-z]{1,2}$/.test(hira(q.value))) filter(); });
     more.addEventListener('click', function () { full = !full; filter(); });
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && hits.length) open(hits[0]); });
 
